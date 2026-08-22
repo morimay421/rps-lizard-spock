@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Rock Paper Scissors Lizard Spock</title>
+<style>
+:root{--ink:#eaf0ff;--muted:#8892c0;--accent:#8b5cf6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:radial-gradient(1000px 700px at 50% -10%,#1e1440,#0c0a1e);padding:16px;text-align:center}
+h1{margin:0;font-size:clamp(20px,4.5vw,32px)}
+.score{display:flex;gap:30px;color:var(--muted)}.score b{color:#fff;font-size:26px;display:block}
+.choices{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:420px}
+.choice{width:80px;height:80px;border-radius:16px;border:2px solid #2a2450;background:#171233;font-size:36px;cursor:pointer;transition:transform .06s,border-color .1s}
+.choice:hover{border-color:var(--accent)}.choice:active{transform:scale(.92)}
+.choice small{display:block;font-size:11px;color:var(--muted)}
+.arena{min-height:96px;display:flex;align-items:center;justify-content:center;gap:20px;font-size:52px}
+.res{min-height:26px;font-weight:800;font-size:20px}
+.btn{background:#2a2450;color:#fff;border:none;padding:9px 20px;border-radius:10px;font-weight:700;cursor:pointer}
+</style></head><body>
+<h1>🖖 Rock · Paper · Scissors · Lizard · Spock</h1>
+<div class="score"><div>You<b id="you">0</b></div><div>CPU<b id="cpu">0</b></div></div>
+<div class="arena" id="arena">Choose your move 👇</div>
+<div class="res" id="res"></div>
+<div class="choices" id="choices"></div>
+<button class="btn" id="reset">Reset score</button>
+<script>
+const $=id=>document.getElementById(id);
+const M=[{k:'rock',e:'✊'},{k:'paper',e:'✋'},{k:'scissors',e:'✌️'},{k:'lizard',e:'🦎'},{k:'spock',e:'🖖'}];
+const BEATS={rock:['scissors','lizard'],paper:['rock','spock'],scissors:['paper','lizard'],lizard:['spock','paper'],spock:['scissors','rock']};
+let you=0,cpu=0;
+M.forEach(m=>{const b=document.createElement('button');b.className='choice';b.innerHTML=`${m.e}<small>${m.k}</small>`;b.onclick=()=>play(m.k);$('choices').appendChild(b);});
+function emo(k){return M.find(m=>m.k===k).e;}
+function play(pk){
+  const ck=M[(Math.random()*M.length)|0].k;
+  $('arena').innerHTML=`${emo(pk)} <span style="font-size:22px;color:#8892c0">vs</span> ${emo(ck)}`;
+  let r;
+  if(pk===ck)r='🤝 Tie!';
+  else if(BEATS[pk].includes(ck)){you++;r='✅ You win!';}
+  else{cpu++;r='❌ CPU wins!';}
+  $('you').textContent=you;$('cpu').textContent=cpu;$('res').textContent=r;
+}
+$('reset').onclick=()=>{you=cpu=0;$('you').textContent=0;$('cpu').textContent=0;$('res').textContent='';$('arena').textContent='Choose your move 👇';};
+window.__READY__=true;
+</script></body></html>
